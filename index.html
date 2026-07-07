@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Araling Panlipunan - Absolute Deluxe Vintage Quiz</title>
+    <style>
+        :root {
+            --primary: #0f3035;     /* Deep Imperial Malachite */
+            --accent: #c59231;      /* Royal Burnished Gold */
+            --accent-light: #f7ebd3;/* Soft Champagne Accent */
+            --bg-canvas: #f2ebd9;   /* Museum Quality Archeological Linen */
+            --card-bg: #fffdfa;     /* Premium Heavy-Stock Vellum */
+            --text-main: #231c16;   /* Rich Historical Sepia Ink */
+            --text-muted: #6e6150;  /* Aged Oak Dust */
+            
+            /* High-end matte historical palette for answers */
+            --v-red: #b03a2e;       /* Castilian Red */
+            --v-blue: #1f4e5b;      /* Deep Navy Cordillera */
+            --v-yellow: #b37d14;    /* Intramuros Ochre */
+            --v-green: #27593b;     /* Ilustrado Emerald */
+            
+            --feedback-correct: #1e8449;
+            --feedback-wrong: #a93226;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                linear-gradient(rgba(35, 28, 22, 0.025) 1.5px, transparent 1.5px),
+                linear-gradient(90deg, rgba(35, 28, 22, 0.025) 1.5px, transparent 1.5px);
+            background-size: 14px 14px;
+        }
+
+        .academic-frame {
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 30%, #fff 50%, var(--accent) 70%, var(--primary) 100%);
+            width: 100%;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        header {
+            background: linear-gradient(135deg, #091e21 0%, var(--primary) 100%);
+            color: #fffdfa;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: inset 0 -10px 20px rgba(0,0,0,0.3), 0 5px 20px rgba(0,0,0,0.12);
+            border-bottom: 4px solid var(--accent);
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            max-width: 540px;
+            width: 90%;
+            margin: -24px auto 0 auto;
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 5px;
+            box-shadow: 0 12px 35px rgba(35, 28, 22, 0.16);
+            border: 2px solid var(--accent);
+            z-index: 10;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 14px 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            flex: 1;
+            text-align: center;
+            border-radius: 25px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .tab-btn.active {
+            color: #fffdfa;
+            background-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(15, 48, 53, 0.3);
+        }
+
+        main {
+            flex: 1;
+            padding: 50px 20px;
+            max-width: 720px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .view {
+            display: none;
+            animation: deluxeSlideUpUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes deluxeSlideUpUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .sun-crest-container {
+            margin: 15px auto 30px auto;
+            width: 100px;
+            height: 100px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: nobleRotation 40s linear infinite;
+        }
+        .sun-core {
+            width: 42px;
+            height: 42px;
+            background: radial-gradient(circle, #fcd06a 0%, var(--accent) 100%);
+            border-radius: 50%;
+            z-index: 5;
+            box-shadow: 0 0 20px rgba(197, 146, 49, 0.6);
+            border: 3px solid var(--card-bg);
+        }
+        .sun-rays {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        .ray-line {
+            position: absolute;
+            top: 0; left: 47px;
+            width: 6px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--accent) 15%, var(--accent) 85%, transparent);
+        }
+        .ray-line:nth-child(2) { transform: rotate(45deg); }
+        .ray-line:nth-child(3) { transform: rotate(90deg); }
+        .ray-line:nth-child(4) { transform: rotate(135deg); }
+
+        @keyframes nobleRotation {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 45px 40px;
+            border-radius: 2px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08), 0 3px 6px rgba(0,0,0,0.03);
+            border: 1px solid #dcd3c3;
+            position: relative;
+            overflow: hidden;
+        }
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid var(--accent);
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 15px; left: 15px; right: 15px; bottom: 15px;
+            border: 1px dashed #cfc4b0;
+            pointer-events: none;
+        }
+
+        .corner-ornament {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border: 3px solid var(--accent);
+            z-index: 4;
+            pointer-events: none;
+        }
+        .co-tl { top: 18px; left: 18px; border-right: none; border-bottom: none; }
+        .co-tr { top: 18px; right: 18px; border-left: none; border-bottom: none; }
+        .co-bl { bottom: 18px; left: 18px; border-right: none; border-top: none; }
+        .co-br { bottom: 18px; right: 18px; border-left: none; border-top: none; }
+
+        .panuto-box {
+            background: linear-gradient(to right, #ebdcb9, #f5ebd3, #ebdcb9);
+            border: 2px solid var(--primary);
+            padding: 20px 25px;
+            margin-bottom: 30px;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: var(--text-main);
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.04);
+            font-weight: bold;
+            position: relative;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.15rem;
+            border: 1px solid #bbaea0;
+            border-radius: 4px;
+            margin-bottom: 25px;
+            background-color: #fffefa;
+            color: var(--text-main);
+            text-align: center;
+            font-family: 'Times New Roman', Times, serif;
+            position: relative;
+            z-index: 5;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.03);
+        }
+        input[type="text"]:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(197, 146, 49, 0.15);
+            outline: none;
+        }
+
+        .btn-block {
+            width: 100%;
+            background: linear-gradient(to bottom, var(--primary) 0%, #0c2529 100%);
+            color: #fffdfa;
+            border: 1px solid var(--accent);
+            padding: 18px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+            z-index: 5;
+            box-shadow: 0 5px 15px rgba(15, 48, 53, 0.2);
+            animation: cleanPulseGlow 2.5s infinite;
+        }
+        .btn-block:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(15, 48, 53, 0.35);
+            filter: brightness(1.15);
+            animation: none;
+        }
+
+        @keyframes cleanPulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(197, 146, 49, 0.5); }
+            70% { box-shadow: 0 0 0 12px rgba(197, 146, 49, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(197, 146, 49, 0); }
+        }
+
+        .timer-container {
+            width: 100%;
+            background-color: #ebdcb9;
+            height: 8px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            border-radius: 4px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .timer-bar {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--v-red), #e74c3c);
+            transition: width 1s linear;
+        }
+
+        .question-text {
+            font-size: 1.55rem;
+            font-weight: bold;
+            line-height: 1.5;
+            margin-bottom: 40px;
+            text-align: center;
+            color: var(--primary);
+            padding: 0 5px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            position: relative;
+            z-index: 5;
+        }
+        @media(min-width: 480px) {
+            .options-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .option-btn {
+            border: 1px solid rgba(0,0,0,0.08);
+            color: #fffdfa;
+            padding: 26px 22px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            text-align: left;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s, filter 0.2s, background 0.2s;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+        }
+        .option-btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 22px rgba(0,0,0,0.15);
+        }
+        
+        .option-btn.opt-A { background: linear-gradient(135deg, var(--v-red), #8e2a1f); }
+        .option-btn.opt-B { background: linear-gradient(135deg, var(--v-blue), #14353e); }
+        .option-btn.opt-C { background: linear-gradient(135deg, var(--v-yellow), #8b620e); }
+        .option-btn.opt-D { background: linear-gradient(135deg, var(--v-green), #1b4129); }
+
+        .option-btn.correct-choice {
+            background: var(--feedback-correct) !important;
+            border: 2px solid #fff !important;
+            box-shadow: 0 0 20px rgba(30, 132, 73, 0.7) !important;
+            transform: scale(1.03);
+        }
+        .option-btn.wrong-choice {
+            background: var(--feedback-wrong) !important;
+            opacity: 0.5;
+            animation: simpleShake 0.4s ease;
+        }
+        .option-btn.disabled-choice {
+            pointer-events: none;
+        }
+
+        @keyframes simpleShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        .feedback-banner {
+            margin-top: 30px;
+            padding: 18px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-align: center;
+            border-radius: 4px;
+            display: none;
+            z-index: 5;
+            position: relative;
+            animation: deluxeSlideUpUp 0.3s ease;
+        }
+        .feedback-banner.correct {
+            background-color: #eaeded;
+            color: var(--feedback-correct);
+            border: 2px solid var(--feedback-correct);
+        }
+        .feedback-banner.wrong {
+            background-color: #f9ebd1;
+            color: var(--feedback-wrong);
+            border: 2px solid var(--feedback-wrong);
+        }
+
+        .shape-indicator {
+            margin-right: 14px;
+            font-size: 0.85rem;
+            background: rgba(255, 255, 255, 0.18);
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 5;
+        }
+        th { 
+            background-color: var(--primary); 
+            color: #fffdfa; 
+            font-weight: bold; 
+            padding: 16px 14px;
+            border: 1px solid var(--accent);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        td {
+            padding: 16px 14px;
+            background-color: #fffdfa;
+            border-top: 1px solid #ded5c4;
+            border-bottom: 1px solid #ded5c4;
+            font-size: 1.05rem;
+        }
+        td:first-child { border-left: 1px solid #ded5c4; font-weight: bold; }
+        td:last-child { border-right: 1px solid #ded5c4; }
+        tr:nth-child(even) td { background-color: #f8f3e8; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 25px;
+            position: relative;
+            z-index: 5;
+        }
+        .stat-card {
+            background: #fffdfa;
+            padding: 22px;
+            text-align: center;
+            border: 1px solid #ded5c4;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+        .stat-card span {
+            display: block;
+            font-size: 1.9rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-top: 8px;
+        }
+        .badge-display {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #725213;
+            margin-top: 30px;
+            padding: 20px;
+            background: #faf2e3;
+            border: 2px dashed var(--accent);
+            position: relative;
+            z-index: 5;
+            letter-spacing: 0.5px;
+        }
+        .btn-reset {
+            margin-top: 20px;
+            background: #a93226;
+            color: white;
+            border: none;
+            padding: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            position: relative;
+            z-index: 5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="academic-frame"></div>
+    <header>
+        <h1>Kultura at Heograpiya Quiz</h1>
+    </header>
+
+    <nav>
+        <button class="tab-btn active" onclick="switchView('home')">Home</button>
+        <button class="tab-btn" onclick="switchView('leaderboards')">Leaderboard</button>
+        <button class="tab-btn" onclick="switchView('profile')">Profile</button>
+    </nav>
+
+    <main>
+        <div id="home-view" class="view active">
+            <div class="card" style="text-align: center;">
+                <div class="corner-ornament co-tl"></div><div class="corner-ornament co-tr"></div><div class="corner-ornament co-bl"></div><div class="corner-ornament co-br"></div>
+                
+                <div class="sun-crest-container">
+                    <div class="sun-rays"><div class="ray-line"></div><div class="ray-line"></div><div class="ray-line"></div><div class="ray-line"></div></div>
+                    <div class="sun-core"></div>
+                </div>
+                <h2 style="font-size: 1.65rem; margin-bottom: 14px; color: var(--primary); text-transform: uppercase; letter-spacing: 0.8px;">Pagsusulit sa Araling Panlipunan</h2>
+                <p style="margin-bottom: 35px; color: var(--text-muted); font-size: 1.05rem; line-height: 1.65; padding: 0 15px;">Mabuhay! Isulat ang iyong pangalan sa ibaba upang simulan ang akademikong pagsusulit ukol sa katangiang pisikal, heograpiya, at yaman ng kulturang Pilipino.</p>
+                <input type="text" id="username-input" placeholder="Ipasok ang Buong Pangalan...">
+                <button class="btn-block" onclick="startQuiz()">Magsimula ng Pagsusulit</button>
+            </div>
+        </div>
+
+        <div id="quiz-view" class="view">
+            <div class="panuto-box">
+                PANUTO: Basahin at unawaing mabuti ang bawat katanungan. Piliin ang titik ng pinakatamang sagot mula sa mga sumusunod na pagpipilian.
+            </div>
+            
+            <div class="timer-container">
+                <div id="timer" class="timer-bar"></div>
+            </div>
+
+            <div class="card">
+                <div class="corner-ornament co-tl"></div><div class="corner-ornament co-tr"></div><div class="corner-ornament co-bl"></div><div class="corner-ornament co-br"></div>
+                
+                <div id="question-number" style="font-weight: bold; color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 16px; letter-spacing: 1.2px;">Dokumento: Tanong 1 ng 10</div>
+                <div id="question-text" class="question-text">Ikinakarga ang katanungan...</div>
+                
+                <div class="options-grid">
+                    <button id="btn-opt-A" class="option-btn opt-A" onclick="submitAnswer('A')"><span class="shape-indicator">▲</span> <span id="optA-text">Option A</span></button>
+                    <button id="btn-opt-B" class="option-btn opt-B" onclick="submitAnswer('B')"><span class="shape-indicator">◆</span> <span id="optB-text">Option B</span></button>
+                    <button id="btn-opt-C" class="option-btn opt-C" onclick="submitAnswer('C')"><span class="shape-indicator">●</span> <span id="optC-text">Option C</span></button>
+                    <button id="btn-opt-D" class="option-btn opt-D" onclick="submitAnswer('D')"><span class="shape-indicator">■</span> <span id="optD-text">Option D</span></button>
+                </div>
+
+                <div id="feedback-banner" class="feedback-banner"></div>
+            </div>
+        </div>
+
+        <div id="leaderboards-view" class="view">
+            <div class="card">
+                <div class="corner-ornament co-tl"></div><div class="corner-ornament co-tr"></div><div class="corner-ornament co-bl"></div><div class="corner-ornament co-br"></div>
+                
+                <h2 style="font-size: 1.5rem; text-align: center; margin-bottom: 20px; color: var(--primary); text-transform: uppercase; letter-spacing: 0.8px;">Talaan ng mga Nangungunang Mag-aaral</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 25%">Ranggo</th>
+                            <th style="width: 50%">Pangalan ng Mag-aaral</th>
+                            <th style="width: 25%">Kabuuang Puntos</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-data">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="profile-view" class="view">
+            <div class="card">
+                <div class="corner-ornament co-tl"></div><div class="corner-ornament co-tr"></div><div class="corner-ornament co-bl"></div><div class="corner-ornament co-br"></div>
+                
+                <h2 style="text-align: center; margin-bottom: 5px; color: var(--primary); text-transform: uppercase; letter-spacing: 0.8px;">Talaan at Kasaysayan</h2>
+                <h3 id="profile-name" style="text-align:center; font-size: 1.4rem; color: var(--accent); margin-bottom: 20px;">Suriin ang Katayuan</h3>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">Nasagutang Laro <span><font id="stat-games">0</font></span></div>
+                    <div class="stat-card">Pinakamataas na Puntos <span><font id="stat-highscore">0</font></span></div>
+                </div>
+
+                <div id="badge-box" class="badge-display">
+                    Gawad Akademiko: Baguhan (Explorer)
+                </div>
+
+                <button class="btn-reset" onclick="triggerCloudReset()">⚠️ BURAHIN ANG LAHAT NG SCORES (RESET CLOUD)</button>
+            </div>
+        </div>
+    </main>
+
+    <div class="academic-frame" style="margin-top: auto; height: 5px;"></div>
+
+    <script>
+        // --- CLOUD DATABASE CONFIGURATION ---
+        const BIN_ID = "6a4d128eda38895dfe3b331c";
+        const MASTER_KEY = "$2a$10$DTRGKIcSqy5IA4vHs2Q1UuxMdxtD1bKD7rJLGZhxEqQ3qELP74nZ2";
+        const API_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
+
+        const quizData = [
+            { q: "Ano ang tumutukoy sa pisikal na katangian ng isang lugar tulad ng klima, anyong lupa, at anyong tubig?", a: "A. Ekonomiya", b: "B. Heograpiya", c: "C. Kultura", d: "D. Politika", correct: "B" },
+            { q: "Ayon sa Environmental Determinism, alin ang pangunahing humuhubog sa paraan ng pamumuhay ng tao?", a: "A. Teknolohiya", b: "B. Pisikal na kapaligiran", c: "C. Pamahalaan", d: "D. Edukasyon", correct: "B" },
+            { q: "Ano naman ang pangunahing pananaw ng Possibilism?", a: "A. Walang kakayahan ang tao na baguhin ang kapaligiran.", b: "B. Ang tao ay maaaring umangkop at gamitin ang teknolohiya upang mapaunlad ang pamumuhay.", c: "C. Ang klima lamang ang nakaaapekto sa tao.", d: "D. Pare-pareho ang pamumuhay ng lahat ng tao.", correct: "B" },
+            { q: "Aling kabuhayan ang pinakaangkop sa mga pamayanang malapit sa dagat?", a: "A. Pagmimina", b: "B. Pangingisda", c: "C. Pagtotroso", d: "D. Paggawa ng muwebles", correct: "B" },
+            { q: "Bakit ang kapatagan ay angkop sa malawakang pagsasaka?", a: "A. Dahil malamig ang klima nito.", b: "B. Dahil matarik ang lupain.", c: "C. Dahil patag at mataba ang lupa.", d: "D. Dahil maraming bato sa lugar.", correct: "C" },
+            { q: "Alin sa sumusunod ang karaniwang kabuhayan sa kabundukan?", a: "A. Pangingisda sa dagat", b: "B. Pagmimina at pagtatanim ng gulay", c: "C. Pag-aalaga ng perlas", d: "D. Paggawa ng asin", correct: "B" },
+            { q: "Bakit nakaangat sa lupa ang tradisyunal na Bahay Kubo?", a: "A. Upang maging mas mataas kaysa sa ibang bahay.", b: "B. Upang maprotektahan laban sa baha at magkaroon ng maayos na daloy ng hangin.", c: "C. Upang makakapaglagay ng mas maraming silid.", d: "D. Upang madaling ilipat sa ibang lugar.", correct: "B" },
+            { q: "Ano ang pangunahing dahilan kung bakit makakapal ang bubong ng mga tradisyunal na bahay sa Cordillera?", a: "A. Upang maging maganda ang disenyo.", b: "B. Upang mapanatili ang init sa loob at maprotektahan laban sa malamig na hangin.", c: "C. Upang makapaglagay ng ikalawang palapag.", d: "D. Upang makaiwas sa baha.", correct: "B" },
+            { q: "Bakit gawa sa makapal na bato ang mga tradisyunal na bahay ng mga Ivatan sa Batanes?", a: "A. Dahil wala silang kahoy.", b: "B. Dahil madalas dumaan ang malalakas na bagyo sa kanilang lugar.", c: "C. Dahil mas mura ang bato kawayan.", d: "D. Dahil gusto nilang gayahin ang mga Espanyol.", correct: "B" },
+            { q: "Ano ang pinakamahalagang aral na matututuhan tungkol sa iba't ibang paraan ng pamumuhay ng mga tao?", a: "A. Dapat pare-pareho ang paraan ng pamumuhay ng lahat.", b: "B. Ang iba't ibang kultura at tirahan ay bunga ng matalinong pag-angkop ng tao sa kanyang kapaligiran.", c: "C. Mas mahusay ang pamumuhay sa lungsod kaysa sa probinsya.", d: "D. Kailangang baguhin ang tradisyunal na paraan ng pamumuhay.", correct: "B" }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let timerInterval;
+        let timeLeft = 30; 
+        let currentPlayer = "Bisita";
+
+        window.onload = function() {
+            updateLeaderboardTable();
+            loadProfile();
+        };
+
+        function switchView(viewId) {
+            clearInterval(timerInterval);
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(`${viewId}-view`).classList.add('active');
+            
+            const btnIndex = viewId === 'home' ? 0 : viewId === 'leaderboards' ? 1 : 2;
+            document.querySelectorAll('.tab-btn')[btnIndex].classList.add('active');
+
+            if(viewId === 'leaderboards') updateLeaderboardTable();
+            if(viewId === 'profile') loadProfile();
+        }
+
+        function startQuiz() {
+            const nameInput = document.getElementById('username-input').value.trim();
+            if(!nameInput) {
+                alert("Mangyaring ilagay ang iyong pangalan bago magsimula!");
+                return;
+            }
+            currentPlayer = nameInput;
+            currentQuestionIndex = 0;
+            score = 0;
+            switchView('quiz');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if(currentQuestionIndex >= quizData.length) {
+                endQuiz();
+                return;
+            }
+            
+            const feedbackBanner = document.getElementById('feedback-banner');
+            feedbackBanner.style.display = "none";
+            feedbackBanner.className = "feedback-banner";
+            
+            const letters = ['A', 'B', 'C', 'D'];
+            letters.forEach(l => {
+                const btn = document.getElementById(`btn-opt-${l}`);
+                btn.className = `option-btn opt-${l}`;
+            });
+
+            timeLeft = 30; 
+            document.getElementById('timer').style.width = "100%";
+            
+            const qData = quizData[currentQuestionIndex];
+            document.getElementById('question-number').innerText = `Dokumento: Tanong ${currentQuestionIndex + 1} ng ${quizData.length}`;
+            document.getElementById('question-text').innerText = qData.q;
+            document.getElementById('optA-text').innerText = qData.a;
+            document.getElementById('optB-text').innerText = qData.b;
+            document.getElementById('optC-text').innerText = qData.c;
+            document.getElementById('optD-text').innerText = qData.d;
+
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').style.width = `${(timeLeft / 30) * 100}%`; 
+                if(timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitAnswer("");
+                }
+            }, 1000);
+        }
+
+        function submitAnswer(selectedLetter) {
+            clearInterval(timerInterval);
+            const correctLetter = quizData[currentQuestionIndex].correct;
+            const feedbackBanner = document.getElementById('feedback-banner');
+            
+            const letters = ['A', 'B', 'C', 'D'];
+            letters.forEach(l => {
+                document.getElementById(`btn-opt-${l}`).classList.add('disabled-choice');
+            });
+
+            if(selectedLetter === correctLetter) {
+                const speedBonus = timeLeft * 15; 
+                score += 100 + speedBonus;
+                
+                document.getElementById(`btn-opt-${selectedLetter}`).classList.add('correct-choice');
+                feedbackBanner.innerText = "[ Tumpak ang iyong tugon. Magpatuloy... ]";
+                feedbackBanner.className = "feedback-banner correct";
+            } else {
+                if(selectedLetter !== "") {
+                    document.getElementById(`btn-opt-${selectedLetter}`).classList.add('wrong-choice');
+                }
+                document.getElementById(`btn-opt-${correctLetter}`).classList.add('correct-choice');
+                feedbackBanner.innerText = `[ Kamalian. Ang wastong kasagutan ay Titik ${correctLetter}. ]`;
+                feedbackBanner.className = "feedback-banner wrong";
+            }
+
+            feedbackBanner.style.display = "block";
+
+            currentQuestionIndex++;
+            setTimeout(() => {
+                loadQuestion();
+            }, 1500);
+        }
+
+        async function endQuiz() {
+            alert(`Tapos na ang laro, ${currentPlayer}!\nAng iyong kabuuang puntos ay: ${score}\n\nI-se-save na natin ito sa Global Cloud...`);
+            
+            let profileStats = JSON.parse(localStorage.getItem(`ap_prof_${currentPlayer}`)) || { games: 0, high: 0 };
+            profileStats.games += 1;
+            if(score > profileStats.high) profileStats.high = score;
+            localStorage.setItem(`ap_prof_${currentPlayer}`, JSON.stringify(profileStats));
+
+            try {
+                let response = await fetch(API_URL, {
+                    headers: { "X-Master-Key": MASTER_KEY }
+                });
+                let resultData = await response.json();
+                let currentScoresList = resultData.record || [];
+
+                currentScoresList.push({ name: currentPlayer, finalScore: score, time: Date.now() });
+
+                await fetch(API_URL, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Master-Key': MASTER_KEY
+                    },
+                    body: JSON.stringify(currentScoresList)
+                });
+            } catch (err) {
+                console.error("Cloud error:", err);
+            }
+
+            switchView('leaderboards');
+        }
+
+        async function updateLeaderboardTable() {
+            const dataBody = document.getElementById('leaderboard-data');
+            dataBody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--text-muted);">Kinukuha ang talaan mula sa Cloud...</td></tr>`;
+
+            try {
+                let response = await fetch(API_URL, {
+                    headers: { "X-Master-Key": MASTER_KEY }
+                });
+                let resultData = await response.json();
+                let scoresList = resultData.record || [];
+
+                scoresList.sort((a,b) => b.finalScore - a.finalScore || b.time - a.time);
+                
+                dataBody.innerHTML = "";
+                if(scoresList.length === 0) {
+                    dataBody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--text-muted);">Wala pang naitalang score sa Cloud. Ready na para sa mga estudyante!</td></tr>`;
+                    return;
+                }
+
+                scoresList.forEach((entry, index) => {
+                    let rankIndicator = index === 0 ? "Kwalipikadong I" : index === 1 ? "Kwalipikadong II" : index === 2 ? "Kwalipikadong III" : `Ranggo ${index + 1}`;
+                    dataBody.innerHTML += `
+                        <tr>
+                            <td><strong>${rankIndicator}</strong></td>
+                            <td>${escapeHtml(entry.name)}</td>
+                            <td><strong>${entry.finalScore}</strong></td>
+                        </tr>
+                    `;
+                });
+            } catch(e) {
+                dataBody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--feedback-wrong);">Hindi makakonekta sa Cloud Database. Suriin ang Keys mo.</td></tr>`;
+            }
+        }
+
+        // --- BAGONG AUTOMATIC RESET FUNCTION MULA SA CODE ---
+        async function triggerCloudReset() {
+            if(!confirm("Sigurado ka bang buburahin mo ang buong scoreboard para sa bagong klase?")) return;
+            
+            try {
+                // Pinapasa natin ang malinis na data, wala na si Jose Rizal!
+                let cleanData = [
+                    { "name": "Handa na ang Klase! 🏁", "finalScore": 0, "time": Date.now() }
+                ];
+                
+                let response = await fetch(API_URL, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Master-Key': MASTER_KEY
+                    },
+                    body: JSON.stringify(cleanData)
+                });
+
+                if(response.ok) {
+                    alert("Tagumpay! Malinis na ang Leaderboard. Burado na si Jose Rizal!");
+                    switchView('leaderboards');
+                } else {
+                    alert("Nagka-problema sa pag-clear. Pakisubukang muli.");
+                }
+            } catch(e) {
+                alert("Error sa koneksyon sa Cloud.");
+            }
+        }
+
+        function loadProfile() {
+            document.getElementById('profile-name').innerText = currentPlayer;
+            let profileStats = JSON.parse(localStorage.getItem(`ap_prof_${currentPlayer}`)) || { games: 0, high: 0 };
+            
+            document.getElementById('stat-games').innerText = profileStats.games;
+            document.getElementById('stat-highscore').innerText = profileStats.high;
+
+            let badge = "Baguhan (Explorer)";
+            if(profileStats.high > 800) badge = "Gat (Elite Scholar)";
+            if(profileStats.high > 1800) badge = "Lakan (Grand Master)";
+            
+            document.getElementById('badge-box').innerText = `Gawad Akademiko: ${badge}`;
+        }
+
+        function escapeHtml(text) {
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+    </script>
+</body>
+</html>
